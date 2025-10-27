@@ -3,7 +3,13 @@ const fs = require("fs");
 const path = require("path");
 const { generateSummaryImage } = require("../utils/imageGenerator");
 
-const CACHE_PATH = path.join(process.cwd(), "cache", "summary.png");
+const CACHE_DIR = path.join(process.cwd(), "cache");
+const CACHE_PATH = path.join(CACHE_DIR, "summary.png");
+
+// Ensure cache folder exists
+if (!fs.existsSync(CACHE_DIR)) {
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+}
 
 module.exports = {
   refreshCountries: async (req, res) => {
@@ -13,10 +19,12 @@ module.exports = {
       const responseCountries = await axios.get(
         "https://restcountries.com/v2/all?fields=name,capital,region,population,flag,currencies"
       );
+
       const countriesData = responseCountries.data.filter(
         (country) => country.name && country.population
       );
 
+      // Fetch exchange rates
       const responseRates = await axios.get(
         "https://open.er-api.com/v6/latest/USD"
       );
@@ -24,7 +32,7 @@ module.exports = {
 
       const now = new Date();
 
-      // Batch processing in chunks of 50 for speed
+      // Batch processing in chunks of 50
       for (let i = 0; i < countriesData.length; i += 50) {
         const batch = countriesData.slice(i, i + 50);
         await Promise.all(
@@ -38,7 +46,9 @@ module.exports = {
               if (currency_code && rates[currency_code]) {
                 exchange_rate = rates[currency_code];
                 const random = Math.random() * (2000 - 1000) + 1000;
-                estimated_gdp = (country.population * random) / exchange_rate;
+                estimated_gdp = Number(
+                  (country.population * random) / exchange_rate
+                );
               }
             }
 
@@ -106,7 +116,6 @@ module.exports = {
       if (sort === "gdp_desc") orderBy = { estimated_gdp: "desc" };
       if (sort === "gdp_asc") orderBy = { estimated_gdp: "asc" };
 
-      // Build query object
       const query = { where };
       if (orderBy) query.orderBy = orderBy;
 
@@ -202,9 +211,17 @@ module.exports = {
   },
 
   getSummaryImage: (req, res) => {
-    if (!fs.existsSync(CACHE_PATH)) {
-      return res.status(404).json({ error: "Summary image not found" });
+    try {
+      if (!fs.existsSync(CACHE_PATH)) {
+        return res.status(404).json({
+          error: "Summary image not found. Run /countries/refresh first.",
+        });
+      }
+
+      return res.sendFile(CACHE_PATH);
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({ error: "Internal server error" });
     }
-    return res.sendFile(CACHE_PATH);
   },
 };
