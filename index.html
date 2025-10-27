@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Country Currency & Exchange API — Documentation</title>
+    <meta
+      name="description"
+      content="Documentation for Country Currency & Exchange API"
+    />
+    <style>
+      :root {
+        --bg: #f7f9fb;
+        --card: #ffffff;
+        --accent: #0b74de;
+        --muted: #6b7280;
+        --max-w: 1100px;
+        --radius: 10px;
+        --shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+        color: #0f172a;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: var(--max-w);
+        margin: 36px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 54px;
+        height: 54px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), #36a3ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 18px;
+        box-shadow: var(--shadow);
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      p.lead {
+        margin: 0;
+        color: var(--muted);
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        background: transparent;
+        border: 1px solid rgba(11, 116, 222, 0.12);
+        color: var(--accent);
+        padding: 8px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 20px;
+      }
+      .card {
+        background: var(--card);
+        padding: 18px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      h2 {
+        margin: 0 0 8px 0;
+        font-size: 16px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        padding: 10px 8px;
+        text-align: left;
+        border-bottom: 1px solid #eef2f7;
+        font-size: 14px;
+      }
+      th {
+        background: transparent;
+        color: #111827;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      ul {
+        padding-left: 18px;
+        margin: 8px 0;
+      }
+      code {
+        background: #f1f5f9;
+        padding: 3px 6px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-size: 13px;
+      }
+      .small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .side-section {
+        position: sticky;
+        top: 24px;
+      }
+      .file-link {
+        display: block;
+        padding: 8px;
+        border-radius: 8px;
+        background: #f8fafc;
+        margin-bottom: 8px;
+        color: #0b3b66;
+        text-decoration: none;
+        font-weight: 600;
+        border: 1px solid #eef3f8;
+      }
+      footer {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+      /* responsive */
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        .side-section {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo">CC&E</div>
+          <div>
+            <h1>Country Currency & Exchange API</h1>
+            <p class="lead small">
+              RESTful API — countries, currencies, exchange rates, estimated GDP
+              and summary image
+            </p>
+          </div>
+        </div>
+        <nav>
+          <a class="btn" href="../README.md" target="_blank">README</a>
+          <a class="btn" href="../" target="_blank">Open Project</a>
+        </nav>
+      </header>
+
+      <main>
+        <section>
+          <div class="card">
+            <h2>Overview</h2>
+            <p class="muted">
+              This API fetches country data from public sources, enriches it
+              with USD exchange rates, computes an estimated GDP, stores records
+              in MySQL (Prisma), and generates a summary image.
+            </p>
+
+            <h2 style="margin-top: 16px">Features</h2>
+            <ul>
+              <li>
+                Fetch and store country details: name, capital, region,
+                population, currency, flag
+              </li>
+              <li>Fetch live USD → currency exchange rates</li>
+              <li>
+                Compute estimated_gdp = population × random(1000–2000) ÷
+                exchange_rate
+              </li>
+              <li>CRUD operations and filtering, sorting</li>
+              <li>Generate a summary image showing totals and top 5 by GDP</li>
+            </ul>
+
+            <h2 style="margin-top: 16px">API Endpoints</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Endpoint</th>
+                  <th>Description / Query</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>POST</td>
+                  <td><code>/countries/refresh</code></td>
+                  <td>Fetch & refresh DB, generate summary image</td>
+                </tr>
+                <tr>
+                  <td>GET</td>
+                  <td><code>/countries</code></td>
+                  <td>
+                    List countries — filters: <code>?region=</code>,
+                    <code>?currency=</code>, <code>?sort=gdp_desc</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>GET</td>
+                  <td><code>/countries/:name</code></td>
+                  <td>Get single country</td>
+                </tr>
+                <tr>
+                  <td>DELETE</td>
+                  <td><code>/countries/:name</code></td>
+                  <td>Delete country</td>
+                </tr>
+                <tr>
+                  <td>GET</td>
+                  <td><code>/status</code></td>
+                  <td>Total countries & last refresh timestamp</td>
+                </tr>
+                <tr>
+                  <td>GET</td>
+                  <td><code>/countries/image</code></td>
+                  <td>Serve cached summary image</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h2 style="margin-top: 16px">Country Fields</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>id</td>
+                  <td>Auto-generated</td>
+                  <td>Primary key</td>
+                </tr>
+                <tr>
+                  <td>name</td>
+                  <td>String</td>
+                  <td>Country name (required)</td>
+                </tr>
+                <tr>
+                  <td>capital</td>
+                  <td>String</td>
+                  <td>Capital city</td>
+                </tr>
+                <tr>
+                  <td>region</td>
+                  <td>String</td>
+                  <td>Continent / region</td>
+                </tr>
+                <tr>
+                  <td>population</td>
+                  <td>BigInt</td>
+                  <td>Population (required)</td>
+                </tr>
+                <tr>
+                  <td>currency_code</td>
+                  <td>String</td>
+                  <td>Currency code (required)</td>
+                </tr>
+                <tr>
+                  <td>exchange_rate</td>
+                  <td>Float</td>
+                  <td>USD conversion rate</td>
+                </tr>
+                <tr>
+                  <td>estimated_gdp</td>
+                  <td>Float</td>
+                  <td>Computed value</td>
+                </tr>
+                <tr>
+                  <td>flag_url</td>
+                  <td>String</td>
+                  <td>URL to country flag</td>
+                </tr>
+                <tr>
+                  <td>last_refreshed_at</td>
+                  <td>DateTime</td>
+                  <td>Timestamp of last refresh</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h2 style="margin-top: 16px">Validation & Errors</h2>
+            <p class="small">
+              Required: <code>name</code>, <code>population</code>,
+              <code>currency_code</code>. Validation failures return
+              <code>400 Bad Request</code> with details. Internal errors return
+              <code>500</code>.
+            </p>
+            <pre
+              style="
+                background: #f8fafc;
+                padding: 10px;
+                border-radius: 8px;
+                margin-top: 8px;
+              "
+            >
+{
+  "error": "Validation failed",
+  "details": { "currency_code": "is required" }
+}</pre
+            >
+
+            <h2 style="margin-top: 16px">External APIs</h2>
+            <ul>
+              <li>Country data: https://restcountries.com/</li>
+              <li>Exchange rates: https://open.er-api.com/ (USD base)</li>
+            </ul>
+
+            <h2 style="margin-top: 16px">Setup Instructions</h2>
+            <ol>
+              <li>Install dependencies: <code>pnpm install</code></li>
+              <li>Generate Prisma client: <code>pnpm prisma generate</code></li>
+              <li>
+                Apply migrations:
+                <code>pnpm prisma migrate dev --name init</code>
+              </li>
+              <li>
+                Start server: <code>pnpm start</code> (or <code>pnpm dev</code>)
+              </li>
+            </ol>
+
+            <h2 style="margin-top: 16px">Environment Variables</h2>
+            <ul>
+              <li>
+                <code>MYSQL_URL</code> — MySQL connection string (e.g.,
+                <code>mysql://user:pass@host:port/db</code>)
+              </li>
+              <li><code>PORT</code> — Server port (default 5050)</li>
+            </ul>
+
+            <h2 style="margin-top: 16px">Deployment Notes</h2>
+            <p class="small">
+              Typical flow for Railway or similar: push to GitHub, create
+              service, add MySQL, set <code>MYSQL_URL</code> +
+              <code>PORT</code>, run migrations (<code
+                >pnpm prisma migrate deploy</code
+              >).
+            </p>
+          </div>
+
+          <div class="card" style="margin-top: 16px">
+            <h2>Quick Commands</h2>
+            <ul>
+              <li><code>pnpm install</code></li>
+              <li><code>pnpm prisma generate</code></li>
+              <li><code>pnpm prisma migrate dev --name init</code></li>
+              <li><code>pnpm start</code></li>
+            </ul>
+
+            <h2 style="margin-top: 12px">Caching & Image</h2>
+            <p class="small">
+              Summary image saved to <code>cache/summary.png</code>. Endpoint:
+              <code>GET /countries/image</code>.
+            </p>
+          </div>
+        </section>
+
+        <aside class="side-section">
+          <div class="card">
+            <h2>Project Files</h2>
+            <a class="file-link" href="../README.md" target="_blank"
+              >README.md</a
+            >
+            <a class="file-link" href="../server.js" target="_blank"
+              >server.js</a
+            >
+            <a
+              class="file-link"
+              href="../routes/countriesRoute.js"
+              target="_blank"
+              >routes/countriesRoute.js</a
+            >
+            <a
+              class="file-link"
+              href="../controllers/countriesController.js"
+              target="_blank"
+              >controllers/countriesController.js</a
+            >
+            <a
+              class="file-link"
+              href="../utils/imageGenerator.js"
+              target="_blank"
+              >utils/imageGenerator.js</a
+            >
+
+            <h2 style="margin-top: 12px">Status & Links</h2>
+            <p class="small">Status endpoint: <code>GET /status</code></p>
+            <p class="small">
+              Refresh endpoint: <code>POST /countries/refresh</code>
+            </p>
+          </div>
+
+          <div class="card" style="margin-top: 12px">
+            <h2>Notes</h2>
+            <p class="small">
+              - The controller uses <code>prisma</code> instance stored on the
+              Express app in <code>server.js</code>. See
+              <a href="../server.js" target="_blank">server.js</a>.
+            </p>
+            <p class="small">
+              - Exchange rates map uses currency codes from restcountries and
+              open.er-api.com.
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <div class="small">
+          Generated documentation • Minimal & responsive • Open
+          <a href="../README.md">README.md</a> for source
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

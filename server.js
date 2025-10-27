@@ -1,5 +1,6 @@
 require("dotenv").config();
 const express = require("express");
+const cors = require("cors");
 const { PrismaClient } = require("@prisma/client");
 const routes = require("./routes/countriesRoute");
 
@@ -8,6 +9,7 @@ const server = express();
 const prisma = new PrismaClient();
 
 server.use(express.json());
+server.use(cors());
 server.set("prisma", prisma);
 
 server.get("/", (req, res) => {
